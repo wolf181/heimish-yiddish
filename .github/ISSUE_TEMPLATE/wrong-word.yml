@@ -1,0 +1,28 @@
+name: "אומריכטיגער ווארט / Wrong word"
+description: "מעלדט א ווארט וואס איז נישט ריכטיג געשריבן / Report a word that is spelled wrong"
+title: "אויסנעמען: "
+labels: ["word-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        א ווארט ווערט אויסגענומען ווען 3 באזונדערע מענטשן מעלדן עס.
+        A word is removed once 3 different people report it.
+  - type: input
+    id: word
+    attributes:
+      label: "ווארט / Word"
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: "ווי מען דארף עס שרייבן / Correct spelling"
+    validations:
+      required: false
+  - type: textarea
+    id: reason
+    attributes:
+      label: "פארוואס / Why"
+    validations:
+      required: true

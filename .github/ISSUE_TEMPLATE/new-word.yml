@@ -1,0 +1,24 @@
+name: "נייער ווארט / New word"
+description: "פארשלאגט א ווארט וואס פעלט אין דער ליסטע / Suggest a missing word"
+title: "ווארט: "
+labels: ["word-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        א ווארט ווערט צוגעלייגט ווען 3 באזונדערע מענטשן פארשלאגן עס. מען קען פארשלאגן ביז 5 ווערטער א טאג.
+        A word is added once 3 different people suggest it. Up to 5 suggestions per person per day.
+  - type: input
+    id: word
+    attributes:
+      label: "ווארט / Word"
+      description: "נאר איין ווארט, אין אידישע אותיות, אן נקודות / One word, Hebrew letters, no vowel points"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "א ביישפיל זאץ / Example sentence"
+      description: "א זאץ ווי מען נוצט עס / A sentence that uses the word"
+    validations:
+      required: true

@@ -1,0 +1,116 @@
+name: Word lists from developers
+
+# A developer adds ONE new file under submissions/ (one word per line) in a Pull Request.
+# The list is checked automatically (format checks here, plus hidden checks).
+# If it passes, the words are added to data/community-words.tsv and the PR is closed.
+# The PR code is never run: only the text file is read.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: word-lists
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read and check the list
+        id: read
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const MAX_WORDS = 5000, MAX_WORDS_AFTER_BLOCK = 200, MAX_LISTS_PER_DAY = 3;
+            const owner = context.repo.owner, repo = context.repo.repo;
+            const pr = context.payload.pull_request;
+            const fs = require('fs');
+            async function stop(msg) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: msg });
+              await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: 'closed' });
+              core.setOutput('ok', 'no');
+            }
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+            const subs = files.filter(f => f.filename.startsWith('submissions/'));
+            if (!subs.length) { core.setOutput('ok', 'skip'); return; }
+            if (files.length !== 1 || subs[0].status !== 'added' || !subs[0].filename.endsWith('.txt')) {
+              return stop('דער PR מוז צולייגן נאר איין נייע טעקע: submissions/NAME.txt.\nThe PR must add exactly one new file: submissions/NAME.txt, and nothing else.');
+            }
+            // limits per person
+            const since = Date.now() - 86400000;
+            const recent = (await github.paginate(github.rest.pulls.list, { owner, repo, state: 'all', per_page: 100 }))
+              .filter(p => p.user.login === pr.user.login && p.number !== pr.number && new Date(p.created_at) > since);
+            if (recent.length >= MAX_LISTS_PER_DAY) return stop('ביז ' + MAX_LISTS_PER_DAY + ' ליסטעס א טאג. / Up to ' + MAX_LISTS_PER_DAY + ' lists per day.');
+            async function readFile(path) {
+              try { const f = await github.rest.repos.getContent({ owner, repo, path }); return Buffer.from(f.data.content, 'base64').toString('utf8'); }
+              catch (e) { if (e.status === 404) return ''; throw e; }
+            }
+            const blocked = (await readFile('data/removed-batches.tsv')).split('\n').some(l => l.split('\t')[1] === pr.user.login);
+            const limit = blocked ? MAX_WORDS_AFTER_BLOCK : MAX_WORDS;
+            // read the list (as data only)
+            const raw = await github.request(subs[0].contents_url);
+            const text = Buffer.from(raw.data.content, 'base64').toString('utf8');
+            const lines = text.split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'));
+            const badFormat = lines.filter(w => !/^[\u05D0-\u05EA'"]{2,30}$/.test(w));
+            if (badFormat.length) {
+              return stop('די ליסטע האט שורות וואס זענען נישט איין ווארט מיט אידישע אותיות, אן נקודות:\nLines that are not one word in Hebrew letters without vowel points:\n' + badFormat.slice(0, 5).join('\n'));
+            }
+            const have = new Set();
+            for (const p of ['skill/references/wordlist.tsv', 'data/community-words.tsv', 'data/removed-words.tsv'])
+              (await readFile(p)).split('\n').forEach(l => { if (l && l[0] !== '#') have.add(l.split('\t')[0]); });
+            const words = [...new Set(lines)].filter(w => !have.has(w));
+            if (!words.length) return stop('אלע ווערטער זענען שוין אין דער ליסטע. / All words are already in the list.');
+            if (words.length > limit) return stop('צופיל ווערטער: ביז ' + limit + ' אין איין ליסטע. / Too many words: up to ' + limit + ' per list.');
+            fs.writeFileSync('/tmp/words.txt', words.join('\n') + '\n');
+            core.setOutput('ok', 'yes');
+            core.setOutput('count', String(words.length));
+
+      - name: Get hidden checks
+        if: steps.read.outputs.ok == 'yes'
+        uses: actions/checkout@v4
+        with:
+          repository: wolf181/heimish-yiddish-checks
+          token: ${{ secrets.CHECKS_TOKEN }}
+          path: .checks
+          persist-credentials: false
+
+      - name: Run hidden checks
+        if: steps.read.outputs.ok == 'yes'
+        id: judge
+        run: node .checks/run.js /tmp/words.txt > /dev/null
+
+      - name: Add or reject
+        if: steps.read.outputs.ok == 'yes'
+        uses: actions/github-script@v7
+        env:
+          RESULT: ${{ steps.judge.outputs.result }}
+          SCORE: ${{ steps.judge.outputs.score }}
+        with:
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner, repo = context.repo.repo;
+            const pr = context.payload.pull_request;
+            const words = fs.readFileSync('/tmp/words.txt', 'utf8').split('\n').filter(Boolean);
+            const pass = process.env.RESULT === 'pass';
+            if (pass) {
+              const path = 'data/community-words.tsv';
+              const f = await github.rest.repos.getContent({ owner, repo, path });
+              let content = Buffer.from(f.data.content, 'base64').toString('utf8');
+              if (!content.endsWith('\n')) content += '\n';
+              const date = new Date().toISOString().slice(0, 10);
+              content += words.map(w => w + '\t' + date + '\tpr-' + pr.number).join('\n') + '\n';
+              await github.rest.repos.createOrUpdateFileContents({ owner, repo, path, sha: f.data.sha,
+                message: 'Add ' + words.length + ' words from list #' + pr.number,
+                content: Buffer.from(content, 'utf8').toString('base64') });
+            }
+            await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: pass
+              ? 'אנגענומען! ' + words.length + ' ווערטער זענען צוגעלייגט. / Accepted: ' + words.length + ' words added.'
+              : 'נישט אנגענומען (' + process.env.SCORE + '/100). / Not accepted (' + process.env.SCORE + '/100).' });
+            await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: [pass ? 'list-accepted' : 'list-rejected'] }).catch(() => {});
+            await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: 'closed' });

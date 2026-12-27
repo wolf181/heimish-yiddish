@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>היימיש אידיש אויסלייג טשעקער</title>
+<style>
+ body{font-family:Arial,"David",sans-serif;max-width:820px;margin:24px auto;padding:0 14px;line-height:1.7;background:#fafafa;color:#222}
+ h1{font-size:24px;margin:0 0 4px} p.sub{margin:0 0 14px;color:#555}
+ textarea{font-family:inherit;width:100%;min-height:180px;font-size:18px;padding:10px;box-sizing:border-box;border:1px solid #bbb;border-radius:6px}
+ button{font-size:17px;padding:8px 20px;margin:10px 0;border:0;border-radius:6px;background:#1f5fa8;color:#fff;cursor:pointer}
+ #out{font-size:18px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;min-height:40px;white-space:pre-wrap}
+ .bad{background:#ffd6d6;border-bottom:2px solid #d33;cursor:help}
+ .fix{background:#fff1c2;border-bottom:2px solid #d9a400;cursor:help}
+ ul{padding-right:20px} li{margin:4px 0}
+ .note{font-size:14px;color:#666;margin-top:18px}
+</style>
+</head>
+<body>
+<h1>היימיש אידיש אויסלייג טשעקער</h1>
+<p class="sub">לייגט אריין א טעקסט און דרוקט "טשעק". אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
+<textarea id="txt" placeholder="שרייבט דא..."></textarea>
+<br><button id="go">טשעק</button>
+<div id="out"></div>
+<ul id="list"></ul>
+<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א געווענליכערע שרייבונג.<br>דער טשעקער כאפט נישט קיין ריכטיגן ווארט אויפן אומריכטיגן ארט (למשל ווער / וועם).</p>
+<p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
+<script src="words.js"></script>
+<script src="names.js"></script>
+<script src="checker.js"></script>
+<script>
+ // Words added or removed by the community (works when served from GitHub Pages)
+ function loadList(url, fn){ fetch(url).then(function(r){return r.ok?r.text():'';}).then(function(t){ t.split('\n').forEach(function(l){ if(l && l[0]!=='#') fn(l.split('\t')[0]); }); }).catch(function(){}); }
+ loadList('../data/community-words.tsv', function(w){ if(!window.HEIMISH_WORDS[w] || window.HEIMISH_WORDS[w]<3) window.HEIMISH_WORDS[w]=3; });
+ loadList('../data/removed-words.tsv', function(w){ delete window.HEIMISH_WORDS[w]; });
+ document.getElementById('go').onclick = function(){
+  var t = document.getElementById('txt').value;
+  var r = HeimishCheck.check(t, window.HEIMISH_WORDS, window.HEIMISH_NAMES);
+  var out = document.getElementById('out'), list = document.getElementById('list');
+  out.innerHTML = ''; list.innerHTML = '';
+  r.parts.forEach(function(p){
+   if (!p.issue) { out.appendChild(document.createTextNode(p.text)); return; }
+   var s = document.createElement('span');
+   s.className = p.issue.suggest ? 'fix' : 'bad';
+   s.title = p.issue.suggest ? ('בעסער: ' + p.issue.suggest) : 'נישט געטראפן';
+   s.textContent = p.text; out.appendChild(s);
+  });
+  r.issues.forEach(function(i){
+   var li = document.createElement('li');
+   li.textContent = i.suggest ? (i.word + ' \u2190 ' + i.suggest + ' (' + (i.suggestCount>=100?'\u200E100+\u200E':i.suggestCount) + ')') : (i.word + ' \u2190 נישט געטראפן');
+   list.appendChild(li);
+  });
+  if (!r.issues.length) list.innerHTML = '<li>קיין טעותים נישט געטראפן.</li>';
+ };
+</script>
+</body>
+</html>
