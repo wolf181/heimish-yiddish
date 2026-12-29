@@ -36,11 +36,8 @@ A word list, writing rules and a spell checker for heimish (chassidish) Yiddish,
 
 - נעמט דעם טשעקער אריין אין אייער וועבסייט מיט איין שורה. בחנם, אן א שליסל. זעט דעם [פראגראמירער ווינקל](https://checker.hoyfia.com/web/api.html).
   Add the checker to your website with one script tag. Free, no key. See the [developer corner](https://checker.hoyfia.com/web/api.html).
-
-## פאר AI / For AI
-
-- אויפן טשעקער בלאט: "נעמט דעם Skill פאר Claude" (א zip פייל צום ארויפלייגן אין Claude), אדער "קאפי א בקשה פאר יעדן AI".
-  On the checker page: download a Claude skill (zip to upload in Claude), or copy a prompt for any AI. See also [llms.txt](https://checker.hoyfia.com/llms.txt).
+- אין פראגראמירער ווינקל איז אויך דא א Skill פאר AI.
+  The developer corner also has the rules as an AI skill.
 
 ## פארבעסערונגען / Improvements
 
