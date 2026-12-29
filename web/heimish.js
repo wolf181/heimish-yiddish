@@ -1,10 +1,10 @@
 // Heimish Yiddish spell checker: one-line loader for other websites.
-//   <script src="https://wolf181.github.io/heimish-yiddish/web/heimish.js"></script>
+//   <script src="https://checker.hoyfia.com/web/heimish.js"></script>
 //   Heimish.ready.then(function () { var r = Heimish.check(text); });
 // Loads the word list, the names list and the checker, then the words the community added or removed.
 (function () {
   var me = document.currentScript;
-  var base = me && me.src ? me.src.replace(/[^\/]*$/, '') : 'https://wolf181.github.io/heimish-yiddish/web/';
+  var base = me && me.src ? me.src.replace(/[^\/]*$/, '') : 'https://checker.hoyfia.com/web/';
   function load(src) {
     return new Promise(function (ok, bad) {
       var s = document.createElement('script');
