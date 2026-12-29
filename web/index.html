@@ -36,8 +36,6 @@
  #mine span{display:inline-block;margin:2px 4px;padding:0 6px;background:#eee;border-radius:10px}
  #mine span b{cursor:pointer;color:#a33;margin-right:4px}
  #msg{color:#555;font-size:14px;min-height:1em}
- .ai{background:#eef4fb;border:1px solid #c9dcf0;border-radius:6px;padding:8px 14px;margin-top:20px}
- .ai h2{font-size:19px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -63,19 +61,12 @@
 <p class="note" style="margin-top:4px">ווערטער וואס איר האט אריינגעלייגט ווערן מער נישט אנגעצייכנט. זיי ווערן געהאלטן נאר אויף דעם קאמפיוטער.</p>
 <div id="mine"></div></details>
 <p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א מער געווענליכע שרייבונג.<br>בלוי = א טעות אין שרייבן: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.<br>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.<br>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
-<div class="ai">
-<h2>נוצט עס מיט AI</h2>
-<p>דער Skill לערנט דעם AI די כללים און די ווערטער ליסטע, כדי ער זאל שרייבן און איבערקוקן היימיש אידיש.</p>
-<div class="bar"><button id="skill" class="main">נעמט דעם Skill פאר Claude</button> <button id="aiprompt">קאפי א בקשה פאר יעדן AI</button></div>
-<p class="note">אין Claude: <bdi dir="ltr">Plugins → Add → Upload plugin</bdi> (אדער <bdi dir="ltr">Customize → Skills → Upload a skill</bdi>). קלייבט אויס דעם פייל heimish-yiddish.zip.<br>די בקשה לייגט מען אריין אין ChatGPT, Gemini אדער אן אנדער AI.</p>
-</div>
 <p class="note"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">שלאגט פאר א פארבעסערונג</a></p>
 <p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
 <script src="words.js"></script>
 <script src="names.js"></script>
 <script src="checker.js"></script>
 <script src="docx.js"></script>
-<script src="skill.js"></script>
 <script>
 (function(){
  var REPO='https://github.com/wolf181/heimish-yiddish';
@@ -175,8 +166,6 @@
   if(r.tooMuch){ say('דער טעקסט איז צו שטארק געטוישט פאר א Word פייל. היט אפ אלס פייל.'); return; }
   var a=document.createElement('a'); a.href=URL.createObjectURL(r.bytes); a.download=(window.fileName||'טעקסט')+' - פאררעכט.docx'; a.click();
   say(r.applied+' ענדערונגען אריינגעלייגט אין Word פייל.'+(r.skipped?' '+r.skipped+' האבן נישט געקענט אריינגיין.':'')); };
- $('skill').onclick=function(){ var b=this; b.disabled=true; HeimishSkill.build('../').then(function(z){ var a=document.createElement('a'); a.href=URL.createObjectURL(z); a.download='heimish-yiddish.zip'; a.click(); say('דער פייל heimish-yiddish.zip איז אפגעהיט.'); }).catch(function(){ say('דער Skill קען נישט געמאכט ווערן. פרובירט נאכאמאל.'); }).then(function(){ b.disabled=false; }); };
- $('aiprompt').onclick=function(){ var t=HeimishSkill.prompt; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ say('די בקשה איז קאפירט. לייגט עס אריין אין AI.'); },function(){ window.prompt('',t); }); };
  showMine();
  var saved=localStorage.getItem('hy-text'); if(saved){ txt.value=saved; run(); }
 })();

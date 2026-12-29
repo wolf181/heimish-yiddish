@@ -64,8 +64,8 @@ node heimish-yiddish/scripts/check.js file.txt</pre>
 <p class="en">Lists: CC BY-SA 4.0. Code: MIT. Free to use, also in paid products. Please link back to this page.</p>
 
 <h2>5. פאר AI</h2>
-<p>אויפן <a href="./">הויפט בלאט</a> קען מען נעמען א Skill פאר Claude (א zip פייל), אדער קאפירן א בקשה פאר יעדן AI. די כללים ליגן אויך אין <a href="../llms.txt">llms.txt</a>.</p>
-<p class="en">On the <a href="./">main page</a>: download a Claude skill (zip), or copy a prompt for any AI. AI tools can also read <a href="../llms.txt">llms.txt</a> and <a href="../skill/SKILL.md">SKILL.md</a>.</p>
+<p>די כללים און די ווערטער ליסטע קען מען אויך געבן פאר אן AI: <a href="#" id="skill"><bdi dir="ltr">Claude Skill (zip)</bdi></a> · <a href="#" id="aiprompt">א בקשה פאר אן אנדער AI (קאפי)</a> <span id="aimsg" class="note"></span></p>
+<p class="en">The rules and word list as a Claude skill (zip; upload in Claude under Plugins → Add → Upload plugin, or Customize → Skills), or a prompt to paste into another AI. Also: <a href="../llms.txt">llms.txt</a>.</p>
 
 <div class="box">
 <h2 style="margin-top:4px">האט איר א געדאנק ווי צו פארבעסערן?</h2>
@@ -75,5 +75,12 @@ node heimish-yiddish/scripts/check.js file.txt</pre>
 </div>
 
 <p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
+<script src="skill.js"></script>
+<script>
+ (function(){ var m=document.getElementById('aimsg'); function say(t){ m.textContent=t; setTimeout(function(){ m.textContent=''; },4000); }
+  document.getElementById('skill').onclick=function(e){ e.preventDefault(); HeimishSkill.build('../').then(function(z){ var a=document.createElement('a'); a.href=URL.createObjectURL(z); a.download='heimish-yiddish.zip'; a.click(); }).catch(function(){ say('עס איז נישט געגאנגען. פרובירט נאכאמאל.'); }); };
+  document.getElementById('aiprompt').onclick=function(e){ e.preventDefault(); var t=HeimishSkill.prompt; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ say('קאפירט.'); },function(){ window.prompt('',t); }); };
+ })();
+</script>
 </body>
 </html>
