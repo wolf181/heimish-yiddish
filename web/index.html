@@ -42,7 +42,7 @@
 </head>
 <body>
 <h1>היימיש אידיש אויסלייג טשעקער</h1>
-<p class="sub">שרייבט אדער לייגט אריין א טעקסט. דער טשעקער צייכנט אן די טעותים, און מען קען קליקן אויף א ווארט כדי עס צו פאררעכטן. אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
+<p class="sub">שרייבט אדער לייגט אריין א טעקסט. דער טשעקער צייכנט אן די טעותים, און מען קען דריקן אויף א ווארט כדי עס צו פאררעכטן. אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
 <textarea id="txt" placeholder="שרייבט דא..."></textarea>
 <div class="bar">
  <button id="go" class="main">טשעק</button>
@@ -60,16 +60,16 @@
 <ul id="list"></ul>
 <div id="pop"></div>
 <details><summary>מיינע ווערטער (<span id="minecount">0</span>)</summary>
-<p class="note" style="margin-top:4px">ווערטער וואס איר האט צוגעלייגט ווערן מער נישט אנגעצייכנט. זיי ווערן געהאלטן נאר אויף דעם קאמפיוטער.</p>
+<p class="note" style="margin-top:4px">ווערטער וואס איר האט אריינגעלייגט ווערן מער נישט אנגעצייכנט. זיי ווערן געהאלטן נאר אויף דעם קאמפיוטער.</p>
 <div id="mine"></div></details>
-<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א געווענליכערע שרייבונג.<br>בלוי = א טעות אין שרייבן: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.<br>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.<br>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
+<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א מער געווענליכע שרייבונג.<br>בלוי = א טעות אין שרייבן: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.<br>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.<br>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
 <div class="ai">
 <h2>נוצט עס מיט AI</h2>
 <p>דער Skill לערנט דעם AI די כללים און די ווערטער ליסטע, כדי ער זאל שרייבן און איבערקוקן היימיש אידיש.</p>
 <div class="bar"><button id="skill" class="main">נעמט דעם Skill פאר Claude</button> <button id="aiprompt">קאפי א בקשה פאר יעדן AI</button></div>
 <p class="note">אין Claude: <bdi dir="ltr">Plugins → Add → Upload plugin</bdi> (אדער <bdi dir="ltr">Customize → Skills → Upload a skill</bdi>). קלייבט אויס דעם פייל heimish-yiddish.zip.<br>די בקשה לייגט מען אריין אין ChatGPT, Gemini אדער אן אנדער AI.</p>
 </div>
-<p class="note"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">פארשלאגט א פארבעסערונג</a></p>
+<p class="note"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">שלאגט פאר א פארבעסערונג</a></p>
 <p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
 <script src="words.js"></script>
 <script src="names.js"></script>
@@ -132,7 +132,7 @@
   $('fixall').disabled=!yellow; $('fixall').textContent='פאררעכט אלע געלע'+(yellow?' ('+yellow+')':'');
   if(!t.trim()){ sum.textContent=''; sum.className=''; out.innerHTML=''; }
   else if(!issues.length){ sum.textContent='קיין טעותים נישט געטראפן.'+lk; sum.className='ok'; }
-  else { sum.className=''; sum.textContent=order.length+' ווערטער צו קוקן'+(issues.length>order.length?' ('+issues.length+' מאל אין טעקסט)':'')+'. קליקט אויף א ווארט צו פאררעכטן.'+lk; }
+  else { sum.className=''; sum.textContent=order.length+' ווערטער צו קוקן'+(issues.length>order.length?' ('+issues.length+' מאל אין טעקסט)':'')+'. דריקט אויף א ווארט צו פאררעכטן.'+lk; }
  }
  function setText(t){ var y=window.scrollY; txt.value=t; run(); window.scrollTo(0,y); }
  function replaceAt(p, s){ if(!last || txt.value!==last.text) return run(); var t=last.text; setText(t.slice(0,p.at)+s+t.slice(p.at+p.text.length)); }
@@ -149,8 +149,8 @@
   if(!opts(it).length){ var n=document.createElement('div'); n.className='w'; n.style.fontWeight='normal'; n.textContent='קיין פארשלאג נישט'; pop.appendChild(n); }
   pop.appendChild(document.createElement('hr'));
   var b1=document.createElement('button'); b1.textContent='לאז אזוי (דא אין טעקסט)'; b1.onclick=function(){ ignored[it.word]=1; run(); }; pop.appendChild(b1);
-  if(!it.kind){ var b2=document.createElement('button'); b2.textContent='לייג צו צו מיינע ווערטער'; b2.onclick=function(){ var a=mine(); if(a.indexOf(it.word)<0) a.push(it.word); saveMine(a); run(); say('צוגעלייגט צו מיינע ווערטער: '+it.word); }; pop.appendChild(b2); }
-  if(!it.suggest && !it.kind){ var a=document.createElement('a'); a.target='_blank'; a.rel='noopener'; a.href=REPO+'/issues/new?template=new-word.yml&word='+encodeURIComponent(it.word); a.textContent='פארשלאגט דעם ווארט פאר אלע'; pop.appendChild(a); }
+  if(!it.kind){ var b2=document.createElement('button'); b2.textContent='לייג אריין אין מיינע ווערטער'; b2.onclick=function(){ var a=mine(); if(a.indexOf(it.word)<0) a.push(it.word); saveMine(a); run(); say('אריינגעלייגט אין מיינע ווערטער: '+it.word); }; pop.appendChild(b2); }
+  if(!it.suggest && !it.kind){ var a=document.createElement('a'); a.target='_blank'; a.rel='noopener'; a.href=REPO+'/issues/new?template=new-word.yml&word='+encodeURIComponent(it.word); a.textContent='שיקט דעם ווארט צו דער ליסטע'; pop.appendChild(a); }
   var r=el.getBoundingClientRect(); pop.style.display='block';
   var left=Math.max(8, Math.min(r.right+window.scrollX-pop.offsetWidth, document.documentElement.clientWidth-pop.offsetWidth-8));
   pop.style.top=(r.bottom+window.scrollY+4)+'px'; pop.style.left=left+'px';
