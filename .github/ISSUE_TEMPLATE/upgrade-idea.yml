@@ -1,0 +1,32 @@
+name: "פארשלאג פאר א פארבעסערונג / Suggest an improvement"
+description: "א געדאנק ווי צו מאכן דעם טשעקער בעסער / An idea to make the checker better"
+title: "פארשלאג: "
+labels: ["upgrade-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ביטע איין געדאנק אין יעדן פארשלאג. א ווארט פעלט? נוצט "נייער ווארט".
+        One idea per suggestion. A missing word? Use the "New word" form.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "וועגן וואס? / About what?"
+      options:
+        - "דער טשעקער (וועבסייט) / The checker page"
+        - "פאר פראגראמירער (API) / Developer API"
+        - "כללים און ווערטער-וואל / Rules and word choice"
+        - "אנדערש / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "דער פארשלאג / Your idea"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "א ביישפיל / Example"
+      description: "א טעקסט וואס דער טשעקער האט נישט גוט געטשעקט, אדער ווי עס זאל אויסזען / A text the checker got wrong, or how it should look"
