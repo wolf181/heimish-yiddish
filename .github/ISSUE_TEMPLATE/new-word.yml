@@ -1,5 +1,5 @@
 name: "נייער ווארט / New word"
-description: "פארשלאגט א ווארט וואס פעלט אין דער ליסטע / Suggest a missing word"
+description: "שלאגט פאר א ווארט וואס פעלט אין דער ליסטע / Suggest a missing word"
 title: "ווארט: "
 labels: ["word-suggestion"]
 body:

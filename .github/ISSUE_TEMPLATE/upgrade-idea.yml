@@ -29,4 +29,4 @@ body:
     id: example
     attributes:
       label: "א ביישפיל / Example"
-      description: "א טעקסט וואס דער טשעקער האט נישט גוט געטשעקט, אדער ווי עס זאל אויסזען / A text the checker got wrong, or how it should look"
+      description: "א טעקסט וואס דער טשעקער האט נישט גוט איבערגעקוקט, אדער ווי עס זאל אויסזען / A text the checker got wrong, or how it should look"
