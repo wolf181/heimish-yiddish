@@ -47,7 +47,7 @@ jobs:
             const user = await github.rest.users.getByUsername({ username: issue.user.login });
             const ageDays = (Date.now() - new Date(user.data.created_at)) / 86400000;
             if (ageDays < MIN_ACCOUNT_DAYS) {
-              return say('אקאונטן נייער פון ' + MIN_ACCOUNT_DAYS + ' טעג ווערן נישט גערעכנט.\nAccounts newer than ' + MIN_ACCOUNT_DAYS + ' days are not counted.', true);
+              return say('אקאונטס נייער פון ' + MIN_ACCOUNT_DAYS + ' טעג ווערן נישט גערעכנט.\nAccounts newer than ' + MIN_ACCOUNT_DAYS + ' days are not counted.', true);
             }
 
             // 3. daily limit per person
