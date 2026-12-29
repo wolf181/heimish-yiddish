@@ -6,63 +6,115 @@
 <title>היימיש אידיש אויסלייג טשעקער</title>
 <meta name="description" content="א אויסלייג טשעקער פאר היימישן אידיש, בחנם. ארבעט אינעם בראוזער.">
 <style>
- :root{--blue:#1f5fa8}
- body{font-family:Arial,"David",sans-serif;max-width:880px;margin:20px auto;padding:0 14px;line-height:1.7;background:#fafafa;color:#222}
- h1{font-size:24px;margin:0 0 2px} p.sub{margin:0 0 12px;color:#555}
- textarea{font-family:inherit;width:100%;min-height:200px;font-size:18px;padding:10px;box-sizing:border-box;border:1px solid #bbb;border-radius:6px;line-height:1.7}
- .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
- button,.btn{font-family:inherit;font-size:15px;padding:6px 14px;border:1px solid #c7d3e3;border-radius:6px;background:#fff;color:#1f3b5c;cursor:pointer}
- button.main{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;padding:7px 22px}
+ :root{--blue:#2453a6;--blue2:#e8eefa;--ink:#1d2433;--mute:#5d6678;--line:#e3e7ef;--bg:#f4f6fa;--red:#d93838;--redbg:#fde3e3;--yel:#c99400;--yelbg:#fff3c4;--gb:#2b6cd4;--gbbg:#dde8fd;--ok:#1b7a3e}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Segoe UI",Arial,"David",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+ a{color:var(--blue)}
+ header{background:linear-gradient(135deg,#1d3f80,#2f63c0);color:#fff;padding:34px 16px 54px}
+ .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+ header h1{font-size:30px;margin:0 0 6px;font-weight:800;letter-spacing:.2px}
+ header p{margin:0 0 14px;font-size:18px;opacity:.95;max-width:680px}
+ .badges{display:flex;flex-wrap:wrap;gap:8px}
+ .badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:2px 12px;font-size:14px}
+ main.wrap{margin-top:-34px}
+ .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,35,70,.06);padding:18px;margin-bottom:16px}
+ .card h2{font-size:18px;margin:0 0 10px}
+ textarea{font-family:inherit;width:100%;min-height:220px;font-size:19px;padding:12px 14px;border:1px solid #cfd6e3;border-radius:10px;line-height:1.75;resize:vertical;background:#fcfdff}
+ textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+ .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+ .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+ button,.btn{font-family:inherit;font-size:15px;padding:7px 14px;border:1px solid #cfd6e3;border-radius:9px;background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+ button:hover,.btn:hover{border-color:var(--blue);color:var(--blue)}
+ button.main{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;font-weight:700;padding:8px 26px}
+ button.main:hover{background:#1c4389;color:#fff}
  button:disabled{opacity:.45;cursor:default}
- #sum{font-weight:bold;margin:6px 0}
- #sum.ok{color:#1b7a2f}
- #out{font-size:18px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;min-height:40px;white-space:pre-wrap;max-height:60vh;overflow:auto}
- .bad{background:#ffd6d6;border-bottom:2px solid #d33;cursor:pointer;border-radius:2px}
- .fix{background:#fff1c2;border-bottom:2px solid #d9a400;cursor:pointer;border-radius:2px}
- .gram{background:#dbe9ff;border-bottom:2px solid #2b6cd4;cursor:pointer;border-radius:2px}
+ #msg{color:var(--mute);font-size:14px;min-height:1.4em;margin-top:6px}
+ .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-bottom:10px}
+ .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+ #sum{font-weight:700;margin:2px 0 10px}
+ #sum.ok{color:var(--ok)}
+ #out{font-size:19px;background:#fcfdff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:56px;white-space:pre-wrap;max-height:60vh;overflow:auto;line-height:1.9}
+ #out:empty::before{content:'דא וועלן זיך ווייזן די ווערטער צו קוקן.';color:#9aa3b2;font-size:16px}
+ .bad{background:var(--redbg);border-bottom:2px solid var(--red);cursor:pointer;border-radius:3px}
+ .fix{background:var(--yelbg);border-bottom:2px solid var(--yel);cursor:pointer;border-radius:3px}
+ .gram{background:var(--gbbg);border-bottom:2px solid var(--gb);cursor:pointer;border-radius:3px}
+ #pop{position:absolute;z-index:10;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,35,70,.18);padding:8px;min-width:210px;display:none}
+ #pop .w{font-weight:700;padding:2px 8px;color:var(--mute);font-size:14px}
  #pop .why{font-size:14px;color:#444;padding:2px 8px 6px;max-width:260px}
- #pop{position:absolute;z-index:10;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px;min-width:190px;display:none}
- #pop .w{font-weight:bold;padding:2px 8px;color:#555;font-size:14px}
- #pop button{display:block;width:100%;text-align:right;border:0;border-radius:4px;padding:6px 10px;font-size:16px;background:none}
- #pop button:hover{background:#eef4fb}
- #pop button.s{font-weight:bold;color:var(--blue);font-size:18px}
- #pop hr{border:0;border-top:1px solid #eee;margin:4px 0}
+ #pop button{display:block;width:100%;text-align:right;border:0;border-radius:7px;padding:6px 10px;font-size:16px;background:none}
+ #pop button:hover{background:var(--blue2);color:var(--ink)}
+ #pop button.s{font-weight:700;color:var(--blue);font-size:18px}
+ #pop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
  #pop a{display:block;padding:6px 10px;font-size:14px}
- #list{list-style:none;padding:0;margin:10px 0} #list li{padding:4px 0;border-bottom:1px solid #eee}
- #list .cnt{color:#888;font-size:13px}
- .chip{display:inline-block;margin:0 4px;padding:0 8px;border:1px solid #c7d3e3;border-radius:12px;background:#f3f7fc;cursor:pointer;font-size:15px}
- .note{font-size:14px;color:#666;margin-top:16px}
- details{margin-top:12px;font-size:15px} summary{cursor:pointer;color:#1f3b5c}
- #mine span{display:inline-block;margin:2px 4px;padding:0 6px;background:#eee;border-radius:10px}
- #mine span b{cursor:pointer;color:#a33;margin-right:4px}
- #msg{color:#555;font-size:14px;min-height:1em}
+ #list{list-style:none;padding:0;margin:12px 0 0} #list li{padding:7px 0;border-bottom:1px solid var(--line)}
+ #list li:last-child{border-bottom:0}
+ #list .cnt{color:#8a93a3;font-size:13px}
+ .chip{display:inline-block;margin:0 4px;padding:1px 10px;border:1px solid #cfd6e3;border-radius:14px;background:#f5f8fd;cursor:pointer;font-size:15px}
+ .chip:hover{border-color:var(--blue);color:var(--blue)}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ @media (max-width:760px){.two{grid-template-columns:1fr} .sep{display:none} header h1{font-size:25px} header p{font-size:16px}}
+ .add{display:flex;gap:8px;margin:10px 0 6px}
+ .add input{flex:1;font-family:inherit;font-size:17px;padding:7px 12px;border:1px solid #cfd6e3;border-radius:9px;min-width:0}
+ .small{font-size:14px;color:var(--mute);margin:6px 0}
+ #mine{margin-top:8px}
+ #mine span{display:inline-block;margin:3px;padding:1px 10px;background:#eef2f8;border-radius:14px;font-size:15px}
+ #mine span b{cursor:pointer;color:var(--red);margin-right:6px;font-weight:400}
+ #mine:empty::before{content:'נאך קיין ווערטער נישט.';color:#9aa3b2;font-size:14px}
+ .notes p{margin:4px 0;font-size:14px;color:var(--mute)}
+ footer{text-align:center;font-size:14px;color:var(--mute);padding:6px 16px 30px}
+ footer .links a{margin:0 6px}
 </style>
 </head>
 <body>
+<header><div class="wrap">
 <h1>היימיש אידיש אויסלייג טשעקער</h1>
-<p class="sub">שרייבט אדער לייגט אריין א טעקסט. דער טשעקער צייכנט אן די טעותים, און מען קען דריקן אויף א ווארט כדי עס צו פאררעכטן. אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
-<textarea id="txt" placeholder="שרייבט דא..."></textarea>
+<p>שרייבט אדער לייגט אריין א טעקסט, און דער טשעקער ווייזט וועלכע ווערטער זענען נישט ריכטיג געשריבן, מיט א פארשלאג ווי צו פאררעכטן.</p>
+<div class="badges"><span>בחנם</span><span>אן איינשרייבן</span><span>דער טעקסט בלייבט אויף אייער קאמפיוטער</span></div>
+</div></header>
+<main class="wrap">
+<section class="card">
+<textarea id="txt" placeholder="שרייבט דא, אדער לייגט אריין א טעקסט..."></textarea>
 <div class="bar">
  <button id="go" class="main">טשעק</button>
  <button id="fixall" disabled>פאררעכט אלע געלע</button>
- <button id="copy">קאפי</button>
+ <span class="sep"></span>
  <label class="btn" for="file">עפן א פייל (Word / טעקסט)</label><input type="file" id="file" accept=".txt,.docx,text/plain" hidden>
+ <button id="savedocx" style="display:none">היט אפ אלס Word</button>
  <button id="dl">היט אפ אלס פייל</button>
- <button id="savedocx" class="main" style="display:none">היט אפ אלס Word</button>
+ <button id="copy">קאפי</button>
+ <span class="sep"></span>
  <button id="nikud">נעם אראפ נקודות</button>
  <button id="clear">מעק אויס</button>
 </div>
 <div id="msg"></div>
+</section>
+<section class="card">
+<div class="legend"><span><i style="background:var(--red)"></i>רויט: נישט אין דער ווערטער ליסטע</span><span><i style="background:var(--yel)"></i>געל: א מער געווענליכע שרייבונג</span><span><i style="background:var(--gb)"></i>בלוי: א טעות אין שרייבן</span></div>
 <div id="sum"></div>
 <div id="out"></div>
 <ul id="list"></ul>
+</section>
 <div id="pop"></div>
-<details><summary>מיינע ווערטער (<span id="minecount">0</span>)</summary>
-<p class="note" style="margin-top:4px">ווערטער וואס איר האט אריינגעלייגט ווערן מער נישט אנגעצייכנט. זיי ווערן געהאלטן נאר אויף דעם קאמפיוטער.</p>
-<div id="mine"></div></details>
-<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א מער געווענליכע שרייבונג.<br>בלוי = א טעות אין שרייבן: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.<br>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.<br>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
-<p class="note"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">שלאגט פאר א פארבעסערונג</a></p>
-<p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
+<div class="two">
+<section class="card">
+<h2>לייגט צו א ווארט</h2>
+<p class="small">א ריכטיגער ווארט ווערט אנגעצייכנט (א נאמען, א נייער ווארט)? לייגט עס אריין אין "מיינע ווערטער", און עס ווערט מער נישט אנגעצייכנט אויף דעם קאמפיוטער.</p>
+<div class="add"><input id="addw" placeholder="א ווארט"><button id="addbtn">לייג אריין</button></div>
+<p class="small"><a id="suggestw" href="https://github.com/wolf181/heimish-yiddish/issues/new?template=new-word.yml" target="_blank" rel="noopener">שלאגט פאר דעם ווארט פאר אלע</a>. ווען 3 מענטשן שלאגן פאר דעם זעלבן ווארט, ווערט ער צוגעלייגט פאר אלע.</p>
+<h2 style="margin-top:14px">מיינע ווערטער (<span id="minecount">0</span>)</h2>
+<div id="mine"></div>
+</section>
+<section class="card notes">
+<h2>גוט צו וויסן</h2>
+<p>א רויטער ווארט קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט.</p>
+<p>בלוי ווייזט: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.</p>
+<p>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.</p>
+<p>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
+<p>א Word פייל קען מען עפענען, פאררעכטן און אפהיטן מיטן זעלבן פארמאט.</p>
+</section>
+</div>
+</main>
+<footer><span class="links"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">שלאגט פאר א פארבעסערונג</a></span><br>א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</footer>
 <script src="words.js"></script>
 <script src="names.js"></script>
 <script src="checker.js"></script>
@@ -166,6 +218,13 @@
   if(r.tooMuch){ say('דער טעקסט איז צו שטארק געטוישט פאר א Word פייל. היט אפ אלס פייל.'); return; }
   var a=document.createElement('a'); a.href=URL.createObjectURL(r.bytes); a.download=(window.fileName||'טעקסט')+' - פאררעכט.docx'; a.click();
   say(r.applied+' ענדערונגען אריינגעלייגט אין Word פייל.'+(r.skipped?' '+r.skipped+' האבן נישט געקענט אריינגיין.':'')); };
+ function addWord(){ var w=$('addw').value.trim().replace(/[\u0591-\u05C7]/g,'');
+  if(!/^[\u05D0-\u05EA'"]{2,30}$/.test(w)){ say('דאס איז נישט קיין ווארט אין אידישע אותיות.'); return; }
+  var a=mine(); if(a.indexOf(w)<0) a.push(w); saveMine(a); $('addw').value=''; updSuggest(); run(); say('צוגעלייגט: '+w); }
+ function updSuggest(){ var w=$('addw').value.trim(); $('suggestw').href=REPO+'/issues/new?template=new-word.yml'+(w?'&word='+encodeURIComponent(w):''); }
+ $('addbtn').onclick=addWord;
+ $('addw').addEventListener('keydown',function(e){ if(e.key==='Enter') addWord(); });
+ $('addw').addEventListener('input',updSuggest);
  showMine();
  var saved=localStorage.getItem('hy-text'); if(saved){ txt.value=saved; run(); }
 })();
