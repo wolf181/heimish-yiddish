@@ -29,6 +29,7 @@
     });
   window.Heimish = {
     ready: ready,
-    check: function (text) { return window.HeimishCheck.check(text, window.HEIMISH_WORDS, window.HEIMISH_NAMES); }
+    check: function (text) { return window.HeimishCheck.check(text, window.HEIMISH_WORDS, window.HEIMISH_NAMES); },
+    suggest: function (word) { return window.HeimishCheck.suggest(word, window.HEIMISH_WORDS); }
   };
 })();

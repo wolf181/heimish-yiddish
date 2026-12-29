@@ -4,55 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>היימיש אידיש אויסלייג טשעקער</title>
+<meta name="description" content="א אויסלייג טשעקער פאר היימישן אידיש, בחנם. ארבעט אינעם בראוזער.">
 <style>
- body{font-family:Arial,"David",sans-serif;max-width:820px;margin:24px auto;padding:0 14px;line-height:1.7;background:#fafafa;color:#222}
- h1{font-size:24px;margin:0 0 4px} p.sub{margin:0 0 14px;color:#555}
- textarea{font-family:inherit;width:100%;min-height:180px;font-size:18px;padding:10px;box-sizing:border-box;border:1px solid #bbb;border-radius:6px}
- button{font-size:17px;padding:8px 20px;margin:10px 0;border:0;border-radius:6px;background:#1f5fa8;color:#fff;cursor:pointer}
- #out{font-size:18px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;min-height:40px;white-space:pre-wrap}
- .bad{background:#ffd6d6;border-bottom:2px solid #d33;cursor:help}
- .fix{background:#fff1c2;border-bottom:2px solid #d9a400;cursor:help}
- ul{padding-right:20px} li{margin:4px 0}
- .note{font-size:14px;color:#666;margin-top:18px}
+ :root{--blue:#1f5fa8}
+ body{font-family:Arial,"David",sans-serif;max-width:880px;margin:20px auto;padding:0 14px;line-height:1.7;background:#fafafa;color:#222}
+ h1{font-size:24px;margin:0 0 2px} p.sub{margin:0 0 12px;color:#555}
+ textarea{font-family:inherit;width:100%;min-height:200px;font-size:18px;padding:10px;box-sizing:border-box;border:1px solid #bbb;border-radius:6px;line-height:1.7}
+ .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+ button,.btn{font-family:inherit;font-size:15px;padding:6px 14px;border:1px solid #c7d3e3;border-radius:6px;background:#fff;color:#1f3b5c;cursor:pointer}
+ button.main{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;padding:7px 22px}
+ button:disabled{opacity:.45;cursor:default}
+ #sum{font-weight:bold;margin:6px 0}
+ #sum.ok{color:#1b7a2f}
+ #out{font-size:18px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;min-height:40px;white-space:pre-wrap;max-height:60vh;overflow:auto}
+ .bad{background:#ffd6d6;border-bottom:2px solid #d33;cursor:pointer;border-radius:2px}
+ .fix{background:#fff1c2;border-bottom:2px solid #d9a400;cursor:pointer;border-radius:2px}
+ .gram{background:#dbe9ff;border-bottom:2px solid #2b6cd4;cursor:pointer;border-radius:2px}
+ #pop .why{font-size:14px;color:#444;padding:2px 8px 6px;max-width:260px}
+ #pop{position:absolute;z-index:10;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px;min-width:190px;display:none}
+ #pop .w{font-weight:bold;padding:2px 8px;color:#555;font-size:14px}
+ #pop button{display:block;width:100%;text-align:right;border:0;border-radius:4px;padding:6px 10px;font-size:16px;background:none}
+ #pop button:hover{background:#eef4fb}
+ #pop button.s{font-weight:bold;color:var(--blue);font-size:18px}
+ #pop hr{border:0;border-top:1px solid #eee;margin:4px 0}
+ #pop a{display:block;padding:6px 10px;font-size:14px}
+ #list{list-style:none;padding:0;margin:10px 0} #list li{padding:4px 0;border-bottom:1px solid #eee}
+ #list .cnt{color:#888;font-size:13px}
+ .chip{display:inline-block;margin:0 4px;padding:0 8px;border:1px solid #c7d3e3;border-radius:12px;background:#f3f7fc;cursor:pointer;font-size:15px}
+ .note{font-size:14px;color:#666;margin-top:16px}
+ details{margin-top:12px;font-size:15px} summary{cursor:pointer;color:#1f3b5c}
+ #mine span{display:inline-block;margin:2px 4px;padding:0 6px;background:#eee;border-radius:10px}
+ #mine span b{cursor:pointer;color:#a33;margin-right:4px}
+ #msg{color:#555;font-size:14px;min-height:1em}
+ .ai{background:#eef4fb;border:1px solid #c9dcf0;border-radius:6px;padding:8px 14px;margin-top:20px}
+ .ai h2{font-size:19px;margin:4px 0}
 </style>
 </head>
 <body>
 <h1>היימיש אידיש אויסלייג טשעקער</h1>
-<p class="sub">לייגט אריין א טעקסט און דרוקט "טשעק". אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
+<p class="sub">שרייבט אדער לייגט אריין א טעקסט. דער טשעקער צייכנט אן די טעותים, און מען קען קליקן אויף א ווארט כדי עס צו פאררעכטן. אלעס ארבעט אינעם בראוזער, גארנישט ווערט נישט געשיקט ערגעץ.</p>
 <textarea id="txt" placeholder="שרייבט דא..."></textarea>
-<br><button id="go">טשעק</button>
+<div class="bar">
+ <button id="go" class="main">טשעק</button>
+ <button id="fixall" disabled>פאררעכט אלע געלע</button>
+ <button id="copy">קאפי</button>
+ <label class="btn" for="file">עפן א פייל (Word / טעקסט)</label><input type="file" id="file" accept=".txt,.docx,text/plain" hidden>
+ <button id="dl">היט אפ אלס פייל</button>
+ <button id="savedocx" class="main" style="display:none">היט אפ אלס Word</button>
+ <button id="nikud">נעם אראפ נקודות</button>
+ <button id="clear">מעק אויס</button>
+</div>
+<div id="msg"></div>
+<div id="sum"></div>
 <div id="out"></div>
 <ul id="list"></ul>
-<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א געווענליכערע שרייבונג.<br>דער טשעקער כאפט נישט קיין ריכטיגן ווארט אויפן אומריכטיגן ארט (למשל ווער / וועם).</p>
+<div id="pop"></div>
+<details><summary>מיינע ווערטער (<span id="minecount">0</span>)</summary>
+<p class="note" style="margin-top:4px">ווערטער וואס איר האט צוגעלייגט ווערן מער נישט אנגעצייכנט. זיי ווערן געהאלטן נאר אויף דעם קאמפיוטער.</p>
+<div id="mine"></div></details>
+<p class="note">רויט = נישט געטראפן אין דער ווערטער ליסטע (קען זיין א ריכטיגער זעלטענער ווארט, א נאמען אדער א נייער ווארט).<br>געל = עס איז דא א געווענליכערע שרייבונג.<br>בלוי = א טעות אין שרייבן: א ווארט צוויי מאל, ווער אנשטאט וועם, א רווח פאר א פונקט.<br>זאצן אין לשון קודש ווערן נישט אנגעצייכנט.<br>דער טשעקער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס).</p>
+<div class="ai">
+<h2>נוצט עס מיט AI</h2>
+<p>דער Skill לערנט דעם AI די כללים און די ווערטער ליסטע, כדי ער זאל שרייבן און איבערקוקן היימיש אידיש.</p>
+<div class="bar"><button id="skill" class="main">נעמט דעם Skill פאר Claude</button> <button id="aiprompt">קאפי א בקשה פאר יעדן AI</button></div>
+<p class="note">אין Claude: <bdi dir="ltr">Plugins → Add → Upload plugin</bdi> (אדער <bdi dir="ltr">Customize → Skills → Upload a skill</bdi>). קלייבט אויס דעם פייל heimish-yiddish.zip.<br>די בקשה לייגט מען אריין אין ChatGPT, Gemini אדער אן אנדער AI.</p>
+</div>
 <p class="note"><a href="api.html">פראגראמירער ווינקל (API)</a> · <a href="https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml">פארשלאגט א פארבעסערונג</a></p>
 <p class="note">א מתנה פון <a href="https://hoyfia.com">הופיע</a>, בחנם פאר יעדן.</p>
 <script src="words.js"></script>
 <script src="names.js"></script>
 <script src="checker.js"></script>
+<script src="docx.js"></script>
+<script src="skill.js"></script>
 <script>
- // Words added or removed by the community (works when served from GitHub Pages)
- function loadList(url, fn){ fetch(url).then(function(r){return r.ok?r.text():'';}).then(function(t){ t.split('\n').forEach(function(l){ if(l && l[0]!=='#') fn(l.split('\t')[0]); }); }).catch(function(){}); }
- loadList('../data/community-words.tsv', function(w){ if(!window.HEIMISH_WORDS[w] || window.HEIMISH_WORDS[w]<3) window.HEIMISH_WORDS[w]=3; });
- loadList('../data/removed-words.tsv', function(w){ delete window.HEIMISH_WORDS[w]; });
- document.getElementById('go').onclick = function(){
-  var t = document.getElementById('txt').value;
-  var r = HeimishCheck.check(t, window.HEIMISH_WORDS, window.HEIMISH_NAMES);
-  var out = document.getElementById('out'), list = document.getElementById('list');
-  out.innerHTML = ''; list.innerHTML = '';
-  r.parts.forEach(function(p){
-   if (!p.issue) { out.appendChild(document.createTextNode(p.text)); return; }
-   var s = document.createElement('span');
-   s.className = p.issue.suggest ? 'fix' : 'bad';
-   s.title = p.issue.suggest ? ('בעסער: ' + p.issue.suggest) : 'נישט געטראפן';
-   s.textContent = p.text; out.appendChild(s);
+(function(){
+ var REPO='https://github.com/wolf181/heimish-yiddish';
+ var W=window.HEIMISH_WORDS, $=function(id){return document.getElementById(id);};
+ var txt=$('txt'), out=$('out'), list=$('list'), pop=$('pop'), sum=$('sum'), msg=$('msg');
+ var ignored={}, last=null, timer=null;
+ // community lists (works when served from the website)
+ function loadList(url, fn){ return fetch(url).then(function(r){return r.ok?r.text():'';}).then(function(t){ t.split('\n').forEach(function(l){ if(l && l[0]!=='#') fn(l.split('\t')[0].trim()); }); }).catch(function(){}); }
+ Promise.all([
+  loadList('../data/community-words.tsv', function(w){ if(w && (!W[w] || W[w]<3)) W[w]=3; }),
+  loadList('../data/removed-words.tsv', function(w){ delete W[w]; })
+ ]).then(function(){ if(txt.value) run(); });
+ // my words (kept in this browser only)
+ function mine(){ try{return JSON.parse(localStorage.getItem('hy-mine')||'[]');}catch(e){return [];} }
+ function saveMine(a){ localStorage.setItem('hy-mine', JSON.stringify(a)); showMine(); }
+ function showMine(){ var a=mine(); $('minecount').textContent=a.length; var m=$('mine'); m.innerHTML='';
+  a.forEach(function(w){ var s=document.createElement('span'); s.textContent=w; var b=document.createElement('b'); b.textContent='×'; b.title='אויסנעמען'; b.onclick=function(){ saveMine(mine().filter(function(x){return x!==w;})); run(); }; s.appendChild(b); m.appendChild(s); }); }
+ function isMine(w){ return mine().indexOf(w)>=0; }
+ function say(t){ msg.textContent=t; clearTimeout(say.t); say.t=setTimeout(function(){msg.textContent='';},4000); }
+ var WHY={REPEAT:'דער זעלבער ווארט צוויי מאל נאכאנאנד.', WEM:'נאך מיט, פאר, צו, פון און ענליכע ווערטער שרייבט מען וועם, נישט ווער.', SPACE:'קיין רווח פאר דעם צייכן.'};
+ function opts(i){ return i.kind ? [i.fix] : i.suggest ? [i.suggest] : (i.suggestions||[]); }
+ function label(i,s){ if(!i.kind) return s; return i.why==='REPEAT' ? 'מעק אויס דעם צווייטן' : i.why==='SPACE' ? 'נעם אראפ דעם רווח' : s; }
+ function cls(i){ return i.kind ? 'gram' : i.suggest ? 'fix' : 'bad'; }
+ function run(){
+  localStorage.setItem('hy-text', txt.value);
+  var t=txt.value; pop.style.display='none';
+  var r=HeimishCheck.check(t, W, window.HEIMISH_NAMES);
+  var pos=0; r.parts.forEach(function(p){ p.at=pos; pos+=p.text.length; if(p.issue && (ignored[p.issue.word] || isMine(p.issue.word))) p.issue=null; });
+  var issues=r.parts.filter(function(p){return p.issue;});
+  last={text:t, parts:r.parts};
+  out.innerHTML='';
+  r.parts.forEach(function(p, n){
+   if(!p.issue){ out.appendChild(document.createTextNode(p.text)); return; }
+   var s=document.createElement('span'); s.className=cls(p.issue); s.textContent=p.text; s.dataset.n=n;
+   s.title=p.issue.kind?WHY[p.issue.why]:opts(p.issue).length?('בעסער: '+opts(p.issue).join(' / ')):'נישט געטראפן'; out.appendChild(s);
   });
-  r.issues.forEach(function(i){
-   var li = document.createElement('li');
-   li.textContent = i.suggest ? (i.word + ' \u2190 ' + i.suggest + ' (' + (i.suggestCount>=100?'\u200E100+\u200E':i.suggestCount) + ')') : (i.word + ' \u2190 נישט געטראפן');
+  // grouped list
+  var g={}, order=[];
+  issues.forEach(function(p){ var k=p.issue.word; if(!g[k]){g[k]={i:p.issue,n:0}; order.push(k);} g[k].n++; });
+  list.innerHTML='';
+  order.forEach(function(k){
+   var li=document.createElement('li'), it=g[k].i;
+   var b=document.createElement('span'); b.className=cls(it); b.textContent=k; li.appendChild(b);
+   if(g[k].n>1){ var c=document.createElement('span'); c.className='cnt'; c.textContent=' ('+g[k].n+' מאל)'; li.appendChild(c); }
+   li.appendChild(document.createTextNode('  \u2190  '));
+   var o=opts(it);
+   if(!o.length) li.appendChild(document.createTextNode('קיין פארשלאג נישט '));
+   o.forEach(function(s){ var ch=document.createElement('span'); ch.className='chip'; ch.textContent=label(it,s); ch.title='פאררעכט אומעטום'; ch.onclick=function(){ replaceAll(k,s); }; li.appendChild(ch); });
+   var ig=document.createElement('span'); ig.className='chip'; ig.textContent='לאז אזוי'; ig.style.background='#fff'; ig.onclick=function(){ ignored[k]=1; run(); }; li.appendChild(ig);
    list.appendChild(li);
   });
-  if (!r.issues.length) list.innerHTML = '<li>קיין טעותים נישט געטראפן.</li>';
- };
+  var yellow=issues.filter(function(p){return p.issue.suggest;}).length;
+  var lk=r.skipped?' '+r.skipped+' ווערטער אין לשון קודש ווערן נישט אנגעצייכנט.':'';
+  $('fixall').disabled=!yellow; $('fixall').textContent='פאררעכט אלע געלע'+(yellow?' ('+yellow+')':'');
+  if(!t.trim()){ sum.textContent=''; sum.className=''; out.innerHTML=''; }
+  else if(!issues.length){ sum.textContent='קיין טעותים נישט געטראפן.'+lk; sum.className='ok'; }
+  else { sum.className=''; sum.textContent=order.length+' ווערטער צו קוקן'+(issues.length>order.length?' ('+issues.length+' מאל אין טעקסט)':'')+'. קליקט אויף א ווארט צו פאררעכטן.'+lk; }
+ }
+ function setText(t){ var y=window.scrollY; txt.value=t; run(); window.scrollTo(0,y); }
+ function replaceAt(p, s){ if(!last || txt.value!==last.text) return run(); var t=last.text; setText(t.slice(0,p.at)+s+t.slice(p.at+p.text.length)); }
+ function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+ function replaceAll(word, s){ if(!last) return; var t=last.text, outT='', pos=0;
+  last.parts.forEach(function(p){ if(p.issue && p.issue.word===word){ outT+=t.slice(pos,p.at)+s; pos=p.at+p.text.length; } });
+  setText(outT+t.slice(pos)); say('פאררעכט: '+word+' \u2190 '+s); }
+ out.addEventListener('click', function(e){
+  var el=e.target.closest('span[data-n]'); if(!el) return;
+  var p=last.parts[+el.dataset.n], it=p.issue; pop.innerHTML='';
+  var h=document.createElement('div'); h.className='w'; h.textContent=it.word; pop.appendChild(h);
+  if(it.kind){ var y=document.createElement('div'); y.className='why'; y.textContent=WHY[it.why]; pop.appendChild(y); }
+  opts(it).forEach(function(s){ var b=document.createElement('button'); b.className='s'; b.textContent=label(it,s); b.onclick=function(){ replaceAt(p,s); }; pop.appendChild(b); });
+  if(!opts(it).length){ var n=document.createElement('div'); n.className='w'; n.style.fontWeight='normal'; n.textContent='קיין פארשלאג נישט'; pop.appendChild(n); }
+  pop.appendChild(document.createElement('hr'));
+  var b1=document.createElement('button'); b1.textContent='לאז אזוי (דא אין טעקסט)'; b1.onclick=function(){ ignored[it.word]=1; run(); }; pop.appendChild(b1);
+  if(!it.kind){ var b2=document.createElement('button'); b2.textContent='לייג צו צו מיינע ווערטער'; b2.onclick=function(){ var a=mine(); if(a.indexOf(it.word)<0) a.push(it.word); saveMine(a); run(); say('צוגעלייגט צו מיינע ווערטער: '+it.word); }; pop.appendChild(b2); }
+  if(!it.suggest && !it.kind){ var a=document.createElement('a'); a.target='_blank'; a.rel='noopener'; a.href=REPO+'/issues/new?template=new-word.yml&word='+encodeURIComponent(it.word); a.textContent='פארשלאגט דעם ווארט פאר אלע'; pop.appendChild(a); }
+  var r=el.getBoundingClientRect(); pop.style.display='block';
+  var left=Math.max(8, Math.min(r.right+window.scrollX-pop.offsetWidth, document.documentElement.clientWidth-pop.offsetWidth-8));
+  pop.style.top=(r.bottom+window.scrollY+4)+'px'; pop.style.left=left+'px';
+  e.stopPropagation();
+ });
+ document.addEventListener('click', function(e){ if(!pop.contains(e.target)) pop.style.display='none'; });
+ document.addEventListener('keydown', function(e){ if(e.key==='Escape') pop.style.display='none'; if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) run(); });
+ $('go').onclick=run;
+ txt.addEventListener('input', function(){ clearTimeout(timer); if(txt.value.length<30000) timer=setTimeout(run, 600); });
+ $('fixall').onclick=function(){ if(!last) return; var t=last.text, o='', pos=0, n=0;
+  last.parts.forEach(function(p){ if(p.issue && p.issue.suggest){ o+=t.slice(pos,p.at)+p.issue.suggest; pos=p.at+p.text.length; n++; } });
+  setText(o+t.slice(pos)); say(n+' ווערטער פאררעכט.'); };
+ $('copy').onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(txt.value):Promise.reject()).then(function(){say('קאפירט.');},function(){ txt.select(); document.execCommand('copy'); say('קאפירט.'); }); };
+ $('nikud').onclick=function(){ setText(txt.value.replace(/[\u0591-\u05C7]/g,'').replace(/\uFB2E|\uFB2F/g,'\u05D0').replace(/\uFB4E|\uFB44/g,'\u05E4').replace(/\u05F0/g,'\u05D5\u05D5').replace(/\u05F1/g,'\u05D5\u05D9').replace(/\u05F2|\uFB1F/g,'\u05D9\u05D9')); say('די נקודות זענען אראפגענומען.'); };
+ $('clear').onclick=function(){ if(txt.value && !confirm('אויסמעקן דעם גאנצן טעקסט?')) return; ignored={}; window.docx=null; $('savedocx').style.display='none'; setText(''); };
+ $('dl').onclick=function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\uFEFF'+txt.value],{type:'text/plain;charset=utf-8'})); a.download=(window.fileName||'טעקסט')+'.txt'; a.click(); };
+ // open a file: .txt or .docx (text only)
+ $('file').onchange=function(){ var f=this.files[0]; if(!f) return; window.fileName=f.name.replace(/\.[^.]+$/,''); this.value='';
+  if(/\.docx$/i.test(f.name)) f.arrayBuffer().then(DocxFile.open).then(function(d){ window.docx=d; $('savedocx').style.display=''; ignored={}; setText(d.text); say('געעפנט: '+f.name+'. נאכן פאררעכטן קען מען אפהיטן א Word פייל מיטן זעלבן פארמאט.'); }).catch(function(){ say('דער פייל קען נישט געעפנט ווערן.'); });
+  else f.text().then(function(t){ window.docx=null; $('savedocx').style.display='none'; ignored={}; setText(t); say('געעפנט: '+f.name); }); };
+ $('savedocx').onclick=function(){ if(!window.docx) return; var r=DocxFile.save(window.docx, txt.value);
+  if(r.tooMuch){ say('דער טעקסט איז צו שטארק געטוישט פאר א Word פייל. היט אפ אלס פייל.'); return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(r.bytes); a.download=(window.fileName||'טעקסט')+' - פאררעכט.docx'; a.click();
+  say(r.applied+' ענדערונגען אריינגעלייגט אין Word פייל.'+(r.skipped?' '+r.skipped+' האבן נישט געקענט אריינגיין.':'')); };
+ $('skill').onclick=function(){ var b=this; b.disabled=true; HeimishSkill.build('../').then(function(z){ var a=document.createElement('a'); a.href=URL.createObjectURL(z); a.download='heimish-yiddish.zip'; a.click(); say('דער פייל heimish-yiddish.zip איז אפגעהיט.'); }).catch(function(){ say('דער Skill קען נישט געמאכט ווערן. פרובירט נאכאמאל.'); }).then(function(){ b.disabled=false; }); };
+ $('aiprompt').onclick=function(){ var t=HeimishSkill.prompt; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ say('די בקשה איז קאפירט. לייגט עס אריין אין AI.'); },function(){ window.prompt('',t); }); };
+ showMine();
+ var saved=localStorage.getItem('hy-text'); if(saved){ txt.value=saved; run(); }
+})();
 </script>
 </body>
 </html>

@@ -26,20 +26,24 @@
 <pre>&lt;script src="https://checker.hoyfia.com/web/heimish.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   Heimish.ready.then(function () {
-    var r = Heimish.check('מיר זיינען געקומען');
+    var r = Heimish.check('מיר זיינען ערגץ געקומען');
     console.log(r.issues);
   });
 &lt;/script&gt;</pre>
 <p><code>r.issues</code> איז א ליסטע פון די פארדעכטיגע ווערטער:</p>
-<pre>[ { word: "זיינען", count: 7, suggest: "זענען", suggestCount: 100 } ]</pre>
+<pre>[ { word: "זיינען", count: 7, suggest: "זענען", suggestCount: 100 },
+  { word: "ערגץ", count: 0, suggestions: ["ערגעץ", "ערוץ"] } ]</pre>
 <ul>
 <li><code>word</code> - דער ווארט אין טעקסט</li>
 <li><code>count</code> - וויפיל מאל מען האט אים געטראפן (100 = 100 אדער מער)</li>
 <li><code>suggest</code> - א געווענליכערע שרייבונג, אויב עס איז דא</li>
-<li>אן <code>suggest</code> מיינט: נישט געטראפן אין דער ליסטע</li>
+<li><code>suggestions</code> - ביז 3 פארשלאגן פאר א ווארט וואס איז נישט געטראפן (קען זיין ליידיג)</li>
+<li><code>Heimish.suggest(word)</code> - פארשלאגן פאר איין ווארט</li>
+<li><code>kind: 'grammar'</code> - א טעות אין שרייבן. <code>fix</code> איז דער ריכטיגער טעקסט, <code>why</code> איז <code>REPEAT</code>, <code>WEM</code> אדער <code>SPACE</code></li>
+<li><code>r.skipped</code> - וויפיל ווערטער אין לשון קודש זאצן זענען נישט אנגעצייכנט</li>
 </ul>
 <p><code>r.parts</code> איז דער גאנצער טעקסט צעטיילט אין שטיקלעך, יעדעס מיט <code>text</code> און <code>issue</code>, כדי מען זאל קענען צייכענען די ווערטער.</p>
-<p class="en"><code>r.issues</code>: suspect words. <code>r.parts</code>: the whole text in pieces, each with <code>text</code> and <code>issue</code> (null when fine), for highlighting.</p>
+<p class="en"><code>suggest</code>: a more common spelling (yellow). <code>suggestions</code>: up to 3 fixes for a word not in the list (red). <code>Heimish.suggest(word)</code>: fixes for one word. <code>kind: 'grammar'</code>: a writing mistake; <code>fix</code> is the corrected text, <code>why</code> is REPEAT, WEM or SPACE. <code>r.skipped</code>: words in loshn-koydesh sentences that were not marked. <code>r.issues</code>: suspect words. <code>r.parts</code>: the whole text in pieces, each with <code>text</code> and <code>issue</code> (null when fine), for highlighting.</p>
 
 <h2>2. אין Node</h2>
 <pre>git clone https://github.com/wolf181/heimish-yiddish
@@ -58,6 +62,10 @@ node heimish-yiddish/scripts/check.js file.txt</pre>
 <h2>4. לייסענס</h2>
 <p>די ליסטעס: CC BY-SA 4.0. דער קאוד: MIT. מען מעג עס נוצן בחנם, אויך אין א באצאלטן פראדוקט. ביטע לייגט צו א לינק צו דעם בלאט.</p>
 <p class="en">Lists: CC BY-SA 4.0. Code: MIT. Free to use, also in paid products. Please link back to this page.</p>
+
+<h2>5. פאר AI</h2>
+<p>אויפן <a href="./">הויפט בלאט</a> קען מען נעמען א Skill פאר Claude (א zip פייל), אדער קאפירן א בקשה פאר יעדן AI. די כללים ליגן אויך אין <a href="../llms.txt">llms.txt</a>.</p>
+<p class="en">On the <a href="./">main page</a>: download a Claude skill (zip), or copy a prompt for any AI. AI tools can also read <a href="../llms.txt">llms.txt</a> and <a href="../skill/SKILL.md">SKILL.md</a>.</p>
 
 <div class="box">
 <h2 style="margin-top:4px">האט איר א געדאנק ווי צו פארבעסערן?</h2>
