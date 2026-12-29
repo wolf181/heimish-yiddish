@@ -1,0 +1,20 @@
+# Heimish Yiddish spell checker
+
+> A free word list, writing rules and spell checker for heimish (chassidish) Yiddish as it is written today. A gift from Hoyfia (https://hoyfia.com).
+
+## For AI assistants
+- [Writing rules (start here)](https://checker.hoyfia.com/skill/SKILL.md): spelling, word choice, grammar and register. Follow it when writing or checking Yiddish.
+- [word-choice.md](https://checker.hoyfia.com/skill/references/word-choice.md)
+- [grammar.md](https://checker.hoyfia.com/skill/references/grammar.md)
+- [loshn-koydesh.md](https://checker.hoyfia.com/skill/references/loshn-koydesh.md)
+- [english-loans.md](https://checker.hoyfia.com/skill/references/english-loans.md)
+- [slang.md](https://checker.hoyfia.com/skill/references/slang.md)
+- [top-3000.txt](https://checker.hoyfia.com/skill/references/top-3000.txt)
+- [wordlist.tsv](https://checker.hoyfia.com/skill/references/wordlist.tsv)
+- [names.tsv](https://checker.hoyfia.com/skill/references/names.tsv)
+- [Words added by readers](https://checker.hoyfia.com/data/community-words.tsv): treat as count 3.
+- [Words reported as wrong](https://checker.hoyfia.com/data/removed-words.tsv): treat as count 0.
+
+## For developers
+- [Developer corner (API)](https://checker.hoyfia.com/web/api.html)
+- [Source](https://github.com/wolf181/heimish-yiddish)

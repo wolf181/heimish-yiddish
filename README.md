@@ -37,6 +37,11 @@ A word list, writing rules and a spell checker for heimish (chassidish) Yiddish,
 - נעמט דעם טשעקער אריין אין אייער וועבסייט מיט איין שורה. בחנם, אן א שליסל. זעט דעם [פראגראמירער ווינקל](https://checker.hoyfia.com/web/api.html).
   Add the checker to your website with one script tag. Free, no key. See the [developer corner](https://checker.hoyfia.com/web/api.html).
 
+## פאר AI / For AI
+
+- אויפן טשעקער בלאט: "נעמט דעם Skill פאר Claude" (א zip פייל צום ארויפלייגן אין Claude), אדער "קאפי א בקשה פאר יעדן AI".
+  On the checker page: download a Claude skill (zip to upload in Claude), or copy a prompt for any AI. See also [llms.txt](https://checker.hoyfia.com/llms.txt).
+
 ## פארבעסערונגען / Improvements
 
 - **א געדאנק ווי צו פארבעסערן?** עפנט "[פארשלאג פאר א פארבעסערונג](https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml)".
@@ -46,8 +51,10 @@ A word list, writing rules and a spell checker for heimish (chassidish) Yiddish,
 
 - א רויטער ווארט איז נישט געטראפן אין דער ליסטע. עס קען זיין א ריכטיגער זעלטענער ווארט אדער א נאמען.
   A red word is not in the list. It may still be a correct rare word or a name.
-- ער כאפט נישט קיין ריכטיגן ווארט אויפן אומריכטיגן ארט (ווער / וועם).
-  It does not catch a correct word in the wrong place.
+- ער כאפט נישט אלע גראמאטיק טעותים (למשל דער / די / דאס). ער כאפט: א ווארט צוויי מאל, ווער נאך מיט / פאר / צו, און א רווח פאר א פונקט.
+  It catches only a few grammar mistakes: a repeated word, ווער after a preposition, and a space before punctuation.
+- זאצן אין לשון קודש ווערן נישט אנגעצייכנט.
+  Sentences in loshn koydesh (no Yiddish words) are not marked.
 
 ## לייסענס / License
 
