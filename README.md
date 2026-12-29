@@ -32,6 +32,16 @@ A word list, writing rules and a spell checker for heimish (chassidish) Yiddish,
 - אויב מען מעלדט צופיל טעותים פון איין ליסטע, ווערט די גאנצע ליסטע אויסגענומען.
   If too many words from one list are reported as wrong, the whole list is removed.
 
+## פאר פראגראמירער / For developers
+
+- נעמט דעם טשעקער אריין אין אייער וועבסייט מיט איין שורה. בחנם, אן א שליסל. זעט דעם [פראגראמירער ווינקל](https://wolf181.github.io/heimish-yiddish/web/api.html).
+  Add the checker to your website with one script tag. Free, no key. See the [developer corner](https://wolf181.github.io/heimish-yiddish/web/api.html).
+
+## פארבעסערונגען / Improvements
+
+- **א געדאנק ווי צו פארבעסערן?** עפנט "[פארשלאג פאר א פארבעסערונג](https://github.com/wolf181/heimish-yiddish/issues/new?template=upgrade-idea.yml)".
+  An idea to make it better? Open "Suggest an improvement".
+
 ## דער טשעקער / Limits of the checker
 
 - א רויטער ווארט איז נישט געטראפן אין דער ליסטע. עס קען זיין א ריכטיגער זעלטענער ווארט אדער א נאמען.
