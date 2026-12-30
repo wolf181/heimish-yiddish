@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>היימיש אידיש אויסלייג טשעקער</title>
+<title>ספעל טשעקער בחנם - היימיש אידיש אויסלייג טשעקער</title>
 <meta name="description" content="א אויסלייג טשעקער פאר היימישן אידיש, בחנם. ארבעט אינעם בראוזער.">
 <style>
  :root{--blue:#2453a6;--blue2:#e8eefa;--ink:#1d2433;--mute:#5d6678;--line:#e3e7ef;--bg:#f4f6fa;--red:#d93838;--redbg:#fde3e3;--yel:#c99400;--yelbg:#fff3c4;--gb:#2b6cd4;--gbbg:#dde8fd;--ok:#1b7a3e}
@@ -12,7 +12,9 @@
  a{color:var(--blue)}
  header{background:linear-gradient(135deg,#1d3f80,#2f63c0);color:#fff;padding:34px 16px 54px}
  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
- header h1{font-size:30px;margin:0 0 6px;font-weight:800;letter-spacing:.2px}
+ header .kicker{font-size:16px;font-weight:600;opacity:.85;margin:0 0 2px}
+ header h1{font-size:46px;line-height:1.2;margin:0 0 10px;font-weight:800}
+ header .rule{display:inline-block;background:rgba(255,255,255,.14);border-right:4px solid #ffd76a;border-radius:6px;padding:6px 12px;font-size:17px;margin:0 0 14px}
  header p{margin:0 0 14px;font-size:18px;opacity:.95;max-width:680px}
  .badges{display:flex;flex-wrap:wrap;gap:8px}
  .badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:2px 12px;font-size:14px}
@@ -52,7 +54,7 @@
  .chip{display:inline-block;margin:0 4px;padding:1px 10px;border:1px solid #cfd6e3;border-radius:14px;background:#f5f8fd;cursor:pointer;font-size:15px}
  .chip:hover{border-color:var(--blue);color:var(--blue)}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
- @media (max-width:760px){.two{grid-template-columns:1fr} .sep{display:none} header h1{font-size:25px} header p{font-size:16px}}
+ @media (max-width:760px){.two{grid-template-columns:1fr} .sep{display:none} header h1{font-size:34px} header p{font-size:16px}}
  .add{display:flex;gap:8px;margin:10px 0 6px}
  .add input{flex:1;font-family:inherit;font-size:17px;padding:7px 12px;border:1px solid #cfd6e3;border-radius:9px;min-width:0}
  .small{font-size:14px;color:var(--mute);margin:6px 0}
@@ -67,9 +69,11 @@
 </head>
 <body>
 <header><div class="wrap">
-<h1>היימיש אידיש אויסלייג טשעקער</h1>
+<p class="kicker">היימיש אידיש אויסלייג טשעקער</p>
+<h1>ספעל טשעקער בחנם</h1>
 <p>שרייבט אדער לייגט אריין א טעקסט, און דער טשעקער ווייזט וועלכע ווערטער זענען נישט ריכטיג געשריבן, מיט א פארשלאג ווי צו פאררעכטן.</p>
-<div class="badges"><span>בחנם</span><span>אן איינשרייבן</span><span>דער טעקסט בלייבט אויף אייער קאמפיוטער</span></div>
+<p class="rule">דער טשעקער ארבעט לויט ווי יעדער ווארט ווערט מערסט אפט געשריבן היינט, נישט לויט א באשטימטע שיטה אין גראמאטיק.</p>
+<div class="badges"><span>אן איינשרייבן</span><span>דער טעקסט בלייבט אויף אייער קאמפיוטער</span></div>
 </div></header>
 <main class="wrap">
 <section class="card">
